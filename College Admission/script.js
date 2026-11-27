@@ -382,6 +382,9 @@ function renderComparison() {
         compareGrid.appendChild(createComparisonRow(rowData[0], rowData[1]));
     });
     compareGrid.appendChild(createFeeComparisonRow(selected));
+    compareGrid.appendChild(createComparisonRow("Donation information", function() {
+        return "Not listed here — confirm directly with the college.";
+    }));
 
     const websiteRow = document.createElement("tr");
     const websiteHeading = document.createElement("th");
@@ -479,9 +482,6 @@ function populateStateOptions() {
         option.textContent = state;
         stateFilter.appendChild(option);
     });
-    if (states.includes("Tamil Nadu")) {
-        stateFilter.value = "Tamil Nadu";
-    }
 }
 
 updateShortlistCount();
