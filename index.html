@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore colleges in India, compare courses and indicative tuition fees, and save your shortlist.">
+    <title>Find a College | College Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admission-page">
+    <div class="site-shell">
+        <aside class="sidebar">
+            <a class="brand" href="index.html">
+                <img class="brand-logo" src="college-finder-mark.png" alt="College Finder icon">
+            </a>
+            <p class="sidebar-caption">Find your next step</p>
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Explore colleges</a>
+                <a href="dashboard.html">Compare <span id="compareNavCount" class="nav-count">0</span></a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Help &amp; sources</a>
+                <a class="whatsapp-nav" href="https://wa.me/916382780059?text=Hello%20College%20Finder%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer">WhatsApp: 6382780059</a>
+            </nav>
+        </aside>
+
+        <div class="page-content">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Your future starts here</p>
+                    <h1>Find a college that fits you</h1>
+                    <p>Explore colleges, compare fees and find official admissions information.</p>
+                    <div class="hero-highlights" aria-label="College Finder features">
+                        <span>Search by location</span>
+                        <span>Compare tuition estimates</span>
+                        <span>Shortlist your options</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container">
+                <section aria-labelledby="finder-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">College directory</p>
+                            <h2 id="finder-title">Explore your options</h2>
+                        </div>
+                        <p id="resultsSummary" class="section-note" aria-live="polite"></p>
+                    </div>
+
+                    <div class="search-panel">
+                        <div class="search-grid">
+                            <label class="search-control search-control-wide" for="collegeSearch">
+                                Search colleges
+                                <input type="search" id="collegeSearch"
+                                       placeholder="College, city, state or course">
+                            </label>
+                            <label class="search-control" for="stateFilter">
+                                State
+                                <select id="stateFilter">
+                                    <option value="">All states</option>
+                                </select>
+                            </label>
+                            <label class="search-control" for="courseFilter">
+                                Course area
+                                <select id="courseFilter">
+                                    <option value="">All course areas</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Medicine">Medicine &amp; health</option>
+                                    <option value="Management">Management</option>
+                                    <option value="Arts & Science">Arts &amp; science</option>
+                                    <option value="Law">Law</option>
+                                    <option value="Agriculture">Agriculture</option>
+                                    <option value="Veterinary">Veterinary</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Architecture">Architecture</option>
+                                </select>
+                            </label>
+                            <label class="search-control" for="feeFilter">
+                                Max estimated annual tuition
+                                <select id="feeFilter">
+                                    <option value="">Any budget</option>
+                                    <option value="100000">Up to ₹1 lakh</option>
+                                    <option value="200000">Up to ₹2 lakh</option>
+                                    <option value="300000">Up to ₹3 lakh</option>
+                                    <option value="500000">Up to ₹5 lakh</option>
+                                    <option value="700000">Up to ₹7 lakh</option>
+                                    <option value="1000000">Up to ₹10 lakh</option>
+                                    <option value="1500000">Up to ₹15 lakh</option>
+                                </select>
+                            </label>
+                            <label class="search-control" for="sortColleges">
+                                Sort by
+                                <select id="sortColleges">
+                               ----------     <option value="relevance">Recommended</option>
+                                    <option value="fee-low">Lowest fee estimate</option>
+                                    <option value="fee-high">Highest fee estimate</option>
+                                    <option value="name">College name</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button type="button" class="clear-filters" id="clearFilters">Clear filters</button>
+                    </div>
+
+                    <p class="fee-disclaimer">
+                        Fee ranges are rough annual tuition estimates for comparison, not official quotes.
+                        They can change by course, category, campus and year. Confirm fees and application details with the college.
+                    </p>
+
+                    <p id="compareMessage" class="compare-message" role="status" aria-live="polite"></p>
+                    <div id="collegeGrid" class="college-grid" aria-live="polite"></div>
+                    <div id="emptyDirectory" class="empty-directory" hidden>
+                        <h3>No colleges match those filters</h3>
+                        <p>Try a different search or clear s
+                            213ome filters.</p>
+                    </div>
+                </section>
+            </main>
+
+            <footer>
+                <p>College Finder · Plan your next step with confidence</p>
+                <p class="creator-credit">Created by <span>J Mohamed Yunus</span></p>
+                <p class="disclaimer">This starter directory is not exhaustive. Course availability, fees, admissions and accreditation must be verified with each college.</p>
+            </footer>
+        </div>
+    </div>
+
+    <dialog id="applicationDialog" class="application-dialog"
+            aria-labelledby="applicationDialogTitle" aria-describedby="applicationDialogNote">
+        <div class="application-dialog-header">
+            <div>
+                <p class="eyebrow">Application preparation</p>
+                <h2 id="applicationDialogTitle">Prepare your application</h2>
+            </div>
+            <button type="button" class="application-dialog-close" id="closeApplicationDialog"
+                    aria-label="Close application preparation">Close</button>
+        </div>
+        <p id="applicationDialogNote" class="application-dialog-note">
+            This is a preparation form, not a college application. Your details stay temporarily in this page;
+            College Finder does not save or send them.
+        </p>
+        <form id="applicationPreparationForm" class="application-preparation-form">
+            <label for="applicantName">Full name
+                <input id="applicantName" name="applicantName" autocomplete="name" required>
+            </label>
+            <label for="applicantEmail">Email address
+                <input id="applicantEmail" name="applicantEmail" type="email"
+                       autocomplete="email" required>
+            </label>
+            <label for="applicantPhone">Phone number <span>(optional)</span>
+                <input id="applicantPhone" name="applicantPhone" type="tel"
+                       autocomplete="tel" inputmode="tel">
+            </label>
+            <label for="applicationCourse">Course you are interested in
+                <select id="applicationCourse" name="applicationCourse" required>
+                    <option value="">Choose a course area</option>
+                </select>
+            </label>
+            <div class="application-dialog-actions">
+                <button type="submit">Review details</button>
+            </div>
+        </form>
+        <section id="applicationPreparationResult" class="application-preparation-result" hidden>
+            <h3 id="applicationPreviewTitle" tabindex="-1">Details to have ready</h3>
+            <dl>
+                <div><dt>College</dt><dd id="applicationPreviewCollege"></dd></div>
+                <div><dt>Name</dt><dd id="applicationPreviewName"></dd></div>
+                <div><dt>Email</dt><dd id="applicationPreviewEmail"></dd></div>
+                <div><dt>Phone</dt><dd id="applicationPreviewPhone"></dd></div>
+                <div><dt>Course area</dt><dd id="applicationPreviewCourse"></dd></div>
+            </dl>
+            <p>The college may request more information. You will need to enter your details on its official site;
+                College Finder does not transfer or submit them.</p>
+            <div class="application-dialog-actions">
+                <button type="button" class="application-dialog-secondary" id="editApplicationDetails">Edit details</button>
+                <a id="applicationContinueLink" class="application-continue-link"
+                   target="_blank" rel="noopener noreferrer">Continue to official college site</a>
+            </div>
+        </section>
+    </dialog>
+
+    <script src="colleges-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
